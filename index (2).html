@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChemForma - Kalkulator Formulasi & Direktori Bahan Kimia</title>
+    <style>
+        :root {
+            --primary: #0f766e;
+            --primary-dark: #115e59;
+            --primary-light: #ccfbf1;
+            --secondary: #0284c7;
+            --dark: #0f172a;
+            --gray-100: #f8fafc;
+            --gray-200: #e2e8f0;
+            --gray-600: #475569;
+            --gray-800: #1e293b;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --success: #10b981;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--gray-100);
+            color: var(--gray-800);
+            line-height: 1.6;
+        }
+
+        /* Header & Nav */
+        header {
+            background: linear-gradient(135deg, var(--dark), var(--primary-dark));
+            color: white;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--primary-light);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: #e2e8f0;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+            padding: 0.5rem 0.8rem;
+            border-radius: 6px;
+        }
+
+        nav a:hover, nav a.active {
+            color: white;
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Main Container */
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            padding: 2rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .hero h1 {
+            color: var(--dark);
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero p {
+            color: var(--gray-600);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Tabs Navigation */
+        .tab-buttons {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--gray-200);
+            padding-bottom: 0.5rem;
+        }
+
+        .tab-btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            background: none;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--gray-600);
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Cards & Grid Layout */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            border: 1px solid var(--gray-200);
+        }
+
+        .card-header {
+            margin-bottom: 1.25rem;
+            border-bottom: 1px solid var(--gray-200);
+            padding-bottom: 0.75rem;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Form Controls */
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 0.35rem;
+            color: var(--gray-800);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.65rem 0.8rem;
+            border: 1px solid var(--gray-200);
+            border-radius: 6px;
+            font-size: 0.95rem;
+            transition: border-color 0.2s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
+        }
+
+        button.btn-primary {
+            width: 100%;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.75rem;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            margin-top: 0.5rem;
+        }
+
+        button.btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+
+        /* Output / Result Box */
+        .result-box {
+            margin-top: 1.25rem;
+            padding: 1rem;
+            background-color: var(--primary-light);
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .result-box h4 {
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .result-val {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        /* Search & Filter Component */
+        .search-bar {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .search-bar input {
+            flex: 1;
+        }
+
+        .search-bar select {
+            width: 200px;
+        }
+
+        /* Chemical Directory Cards */
+        .directory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .chem-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.25rem;
+            border: 1px solid var(--gray-200);
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .chem-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .chem-badge {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .badge-food { background-color: #dbeafe; color: #1e40af; }
+        .badge-home { background-color: #fef3c7; color: #92400e; }
+
+        .chem-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 0.25rem;
+        }
+
+        .chem-formula {
+            font-size: 0.85rem;
+            color: var(--gray-600);
+            font-style: italic;
+            margin-bottom: 0.75rem;
+        }
+
+        .chem-desc {
+            font-size: 0.9rem;
+            color: var(--gray-600);
+            margin-bottom: 1rem;
+        }
+
+        .chem-info-row {
+            font-size: 0.85rem;
+            margin-top: 0.35rem;
+        }
+
+        .chem-info-row strong {
+            color: var(--gray-800);
+        }
+
+        .safety-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 5px;
+        }
+        .safe-green { background-color: var(--success); }
+        .safe-yellow { background-color: var(--warning); }
+        .safe-red { background-color: var(--danger); }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: var(--dark);
+            color: white;
+            margin-top: 4rem;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .search-bar {
+                flex-direction: column;
+            }
+            .search-bar select {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <a href="#" class="logo">
+                🧪 Chem<span>Forma</span>
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="#kalkulator" class="nav-link active" onclick="switchTab('kalkulator')">Kalkulator & Simulator</a></li>
+                    <li><a href="#direktori" class="nav-link" onclick="switchTab('direktori')">Direktori Aditif & Bahan Kimia</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="hero">
+            <h1>Platform Perhitungan Formulasi & Edukasi Bahan Kimia</h1>
+            <p>Solusi praktis untuk UMKM Kosmetik, Sabun, Pupuk Cair, Praktikan Laboratorium, dan Edukasi Keamanan Bahan Kimia Rumah Tangga & Aditif Pangan.</p>
+        </div>
+
+        <!-- TAB 1: KALKULATOR & SIMULATOR -->
+        <div id="kalkulator" class="tab-content active">
+            <div class="tab-buttons">
+                <button class="tab-btn active" onclick="showCalcSection('dilution')">Pengenceran (C1V1 = C2V2)</button>
+                <button class="tab-btn" onclick="showCalcSection('soap')">Simulator Sabun (Saponifikasi)</button>
+                <button class="tab-btn" onclick="showCalcSection('yield')">Kalkulator Yield (%)</button>
+            </div>
+
+            <!-- 1. Pengenceran Larutan -->
+            <div id="calc-dilution" class="calc-sub-section">
+                <div class="grid-2">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">💧 Pengenceran Larutan (C1×V1 = C2×V2)</h3>
+                        </div>
+                        <p style="font-size: 0.85rem; color: var(--gray-600); margin-bottom: 1rem;">Gunakan ini untuk mengencerkan konsentrat (misal: Alkohol 96% menjadi 70%, atau Bibit Pupuk Liquid).</p>
+                        <form id="dilutionForm">
+                            <div class="form-group">
+                                <label for="c1">Konsentrasi Awal (C1) [% atau M]</label>
+                                <input type="number" id="c1" placeholder="Contoh: 96" step="any" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="c2">Konsentrasi Target (C2) [% atau M]</label>
+                                <input type="number" id="c2" placeholder="Contoh: 70" step="any" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="v2">Volume Total Target (V2) [mL atau L]</label>
+                                <input type="number" id="v2" placeholder="Contoh: 1000" step="any" required>
+                            </div>
+                            <button type="button" class="btn-primary" onclick="calculateDilution()">Hitung Kebutuhan</button>
+                        </form>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">📋 Hasil & Instruksi Pencampuran</h3>
+                        </div>
+                        <div id="dilutionResult" class="result-box" style="display: none;">
+                            <h4>Hasil Perhitungan:</h4>
+                            <p>Ambil Konsentrat (V1): <br><span id="resV1" class="result-val">0</span> <span id="unitV1">mL</span></p>
+                            <p style="margin-top: 0.5rem;">Tambahkan Pelarut (Air/Aquadest): <br><span id="resWater" class="result-val">0</span> <span id="unitWater">mL</span></p>
+                            <hr style="margin: 1rem 0; border: none; border-top: 1px solid var(--gray-200);">
+                            <p style="font-size: 0.85rem; color: var(--gray-800);"><strong>Instruksi Praktis:</strong> Tuangkan <span id="textWater">0</span> mL pelarut ke dalam wadah, lalu tambahkan <span id="textV1">0</span> mL konsentrat secara perlahan sambil diaduk rata.</p>
+                        </div>
+                        <p id="dilutionPlaceholder" style="color: var(--gray-600); text-align: center; margin-top: 2rem;">Masukkan parameter di samping untuk melihat hasil pencampuran.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Simulator Sabun -->
+            <div id="calc-soap" class="calc-sub-section" style="display: none;">
+                <div class="grid-2">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">🧼 Kalkulator Lye/Lindi (Saponifikasi Sabun)</h3>
+                        </div>
+                        <form id="soapForm">
+                            <div class="form-group">
+                                <label for="lyeType">Jenis Alkali (Lye)</label>
+                                <select id="lyeType">
+                                    <option value="NaOH">NaOH (Sabun Batang / Solid)</option>
+                                    <option value="KOH">KOH (Sabun Cair / Liquid)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="oilType">Jenis Minyak Utama</label>
+                                <select id="oilType">
+                                    <option value="coconut">Minyak Kelapa (Coconut Oil)</option>
+                                    <option value="palm">Minyak Kelapa Sawit (Palm Oil)</option>
+                                    <option value="olive">Minyak Zaitun (Olive Oil)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="oilWeight">Berat Minyak (Gram)</label>
+                                <input type="number" id="oilWeight" placeholder="Contoh: 500" step="any" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="superfat">Superfat (%) [Kelebihan Minyak Bebas]</label>
+                                <input type="number" id="superfat" value="5" step="any">
+                            </div>
+                            <button type="button" class="btn-primary" onclick="calculateSoap()">Hitung Formulasi Sabun</button>
+                        </form>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">🧪 Resep & Hasil Formulasi</h3>
+                        </div>
+                        <div id="soapResult" class="result-box" style="display: none;">
+                            <h4>Kebutuhan Bahan:</h4>
+                            <p>Kebutuhan Alkali (<span id="resLyeType">NaOH</span>): <br><span id="resLyeAmt" class="result-val">0</span> Gram</p>
+                            <p style="margin-top: 0.5rem;">Kebutuhan Air Pelarut (Aquadest): <br><span id="resSoapWater" class="result-val">0</span> Gram</p>
+                            <hr style="margin: 1rem 0; border: none; border-top: 1px solid var(--gray-200);">
+                            <p style="font-size: 0.85rem; color: var(--gray-800);"><strong>Catatan Safety:</strong> SEMALAM Selalu tuangkan alkali ke dalam air (TIDAK SEBALIKNYA) di ruang terbuka atau ber-ventilasi baik. Gunakan kacamata pelindung dan sarung tangan!</p>
+                        </div>
+                        <p id="soapPlaceholder" style="color: var(--gray-600); text-align: center; margin-top: 2rem;">Masukkan jumlah minyak untuk mendapatkan resep alkali.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Kalkulator Yield -->
+            <div id="calc-yield" class="calc-sub-section" style="display: none;">
+                <div class="grid-2">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">📈 Kalkulasi Rendemen / Yield Production</h3>
+                        </div>
+                        <form id="yieldForm">
+                            <div class="form-group">
+                                <label for="actualYield">Hasil Aktual (Actual Yield) [Gram/Kg/L]</label>
+                                <input type="number" id="actualYield" placeholder="Contoh: 85" step="any" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="theoreticalYield">Hasil Teoretis (Theoretical Yield) [Gram/Kg/L]</label>
+                                <input type="number" id="theoreticalYield" placeholder="Contoh: 100" step="any" required>
+                            </div>
+                            <button type="button" class="btn-primary" onclick="calculateYield()">Hitung Yield (%)</button>
+                        </form>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">📊 Evaluasi Efisiensi Produksi</h3>
+                        </div>
+                        <div id="yieldResult" class="result-box" style="display: none;">
+                            <h4>Persentase Yield:</h4>
+                            <p>Persentase Hasil: <br><span id="resYield" class="result-val">0</span> %</p>
+                            <div id="yieldStatus" style="margin-top: 0.5rem; font-weight: 600;"></div>
+                        </div>
+                        <p id="yieldPlaceholder" style="color: var(--gray-600); text-align: center; margin-top: 2rem;">Masukkan hasil aktual dan teoretis untuk mengukur efisiensi reaksi/proses produksi Anda.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: DIREKTORI ADITIF & BAHAN KIMIA -->
+        <div id="direktori" class="tab-content">
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Cari nama bahan kimia, pengawet, atau fungsi (misal: Natrium Benzoat, SLS)..." onkeyup="filterChemicals()">
+                <select id="categoryFilter" onchange="filterChemicals()">
+                    <option value="all">Semua Kategori</option>
+                    <option value="pangan">Aditif Mangan / Pangan</option>
+                    <option value="rumah_tangga">Pembersih Rumah Tangga & Kosmetik</option>
+                </select>
+            </div>
+
+            <div id="directoryContainer" class="directory-grid">
+                <!-- Directoy items will be dynamically generated via JavaScript -->
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 ChemForma - Platform Kalkulator Formulasi Kimia Industri & Edukasi Bahan Kimia Interaktif.</p>
+        <p style="font-size: 0.8rem; margin-top: 0.5rem; color: #94a3b8;">Sanggahan: Selalu utamakan keselamatan kerja laboratorium/pabrik (MSDS/LDK) dan kepatuhan terhadap regulasi BPOM / Kemenkes.</p>
+    </footer>
+
+    <script>
+        // Database Bahan Kimia & Aditif
+        const chemicalDatabase = [
+            {
+                name: "Natrium Benzoat (Sodium Benzoate)",
+                formula: "C7H5NaO2",
+                category: "pangan",
+                categoryLabel: "Aditif Pangan",
+                badgeClass: "badge-food",
+                function: "Pengawet sintesis untuk mencegah pertumbuhan jamur dan bakteri pada makanan/minuman asam.",
+                safeLimit: "Maksimal 600 mg/kg - 1 g/kg produk pangan (Regulasi BPOM).",
+                safetyLevel: "Aman dalam batas wajar",
+                safetyColor: "safe-green",
+                healthEffect: "Aman dalam ambang batas. Kombinasi dengan Vitamin C dosis tinggi dapat membentuk benzena (karsinogenik)."
+            },
+            {
+                name: "Sodium Lauryl Sulfate (SLS)",
+                formula: "C12H25SO4Na",
+                category: "rumah_tangga",
+                categoryLabel: "Kimia Rumah Tangga",
+                badgeClass: "badge-home",
+                function: "Surfactant (pembusa dan pembersih) utama pada sabun mandi, shampoo, dan deterjen.",
+                safeLimit: "1% - 15% pada produk bilas (Rinse-off). Maksimal 1% untuk produk tanpa bilas.",
+                safetyLevel: "Perhatian (Dapat Mengiritasi)",
+                safetyColor: "safe-yellow",
+                healthEffect: "Dapat menyebabkan iritasi kulit dan mata pada konsentrasi tinggi atau pada kulit sensitif."
+            },
+            {
+                name: "Monosodium Glutamat (MSG)",
+                formula: "C5H8NO4Na",
+                category: "pangan",
+                categoryLabel: "Aditif Pangan",
+                badgeClass: "badge-food",
+                function: "Penguat rasa (Umami) pada makanan olahan.",
+                safeLimit: "SEC (Secukupnya sesuai kebutuhan rasa/GMP).",
+                safetyLevel: "Sangat Aman",
+                safetyColor: "safe-green",
+                healthEffect: "Secara umum diakui aman oleh WHO & BPOM. Beberapa individu sensitif dapat mengalami gejala pusing ringan (Chinese Restaurant Syndrome)."
+            },
+            {
+                name: "Klorin / Sodium Hipoklorit (Bleach)",
+                formula: "NaClO",
+                category: "rumah_tangga",
+                categoryLabel: "Kimia Rumah Tangga",
+                badgeClass: "badge-home",
+                function: "Disinfektan, pemutih pakaian, dan pembunuh kuman air.",
+                safeLimit: "Konsentrasi pembersih rumah tangga: 2.5% - 5%. Untuk sanitasi permukaan: 0.05% - 0.1%.",
+                safetyLevel: "Bahaya Kontak / Toksik",
+                safetyColor: "safe-red",
+                healthEffect: "Menghasilkan gas klorin yang bersifat korosif. Iritasi paru-paru berat jika dihirup dan luka bakar pada kulit."
+            },
+            {
+                name: "Tartrazina (CI 19140 / Yellow 5)",
+                formula: "C16H9N4Na3O9S2",
+                category: "pangan",
+                categoryLabel: "Aditif Pangan",
+                badgeClass: "badge-food",
+                function: "Pewarna sintetis kuning pada minuman, permen, dan makanan olahan.",
+                safeLimit: "ADI (Acceptable Daily Intake): 0 - 7.5 mg/kg berat badan.",
+                safetyLevel: "Perhatian untuk Alergi",
+                safetyColor: "safe-yellow",
+                healthEffect: "Dapat memicu reaksi alergi/asma pada penderita sensitif aspirin dan berpotensi memicu hiperaktivitas pada anak-anak."
+            },
+            {
+                name: "Asam Sitrat (Citric Acid)",
+                formula: "C6H8O7",
+                category: "pangan",
+                categoryLabel: "Aditif Pangan / Rumah Tangga",
+                badgeClass: "badge-food",
+                function: "Pengatur keasaman, pengawet alami, dan agen pembersih kerak (descaler).",
+                safeLimit: "Secukupnya (GMP) untuk makanan; 5-10% untuk pembersih kerak.",
+                safetyLevel: "Sangat Aman",
+                safetyColor: "safe-green",
+                healthEffect: "Aman dikonsumsi. Dalam bentuk serbuk murni dapat menyebabkan iritasi mata jika terkena langsung."
+            }
+        ];
+
+        // Tab Switch Logic
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
+            
+            document.getElementById(tabId).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function showCalcSection(calcId) {
+            document.querySelectorAll('.calc-sub-section').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('.tab-buttons .tab-btn').forEach(el => el.classList.remove('active'));
+            
+            document.getElementById('calc-' + calcId).style.display = 'block';
+            event.target.classList.add('active');
+        }
+
+        // Kalkulator 1: Pengenceran
+        function calculateDilution() {
+            const c1 = parseFloat(document.getElementById('c1').value);
+            const c2 = parseFloat(document.getElementById('c2').value);
+            const v2 = parseFloat(document.getElementById('v2').value);
+
+            if(!c1 || !c2 || !v2) {
+                alert('Harap isi semua kolom perhitungan pengenceran.');
+                return;
+            }
+
+            if(c2 >= c1) {
+                alert('Konsentrasi target (C2) harus lebih kecil dari konsentrasi awal (C1).');
+                return;
+            }
+
+            // Formula: V1 = (C2 * V2) / C1
+            const v1 = (c2 * v2) / c1;
+            const water = v2 - v1;
+
+            document.getElementById('resV1').innerText = v1.toFixed(2);
+            document.getElementById('resWater').innerText = water.toFixed(2);
+            document.getElementById('textV1').innerText = v1.toFixed(2);
+            document.getElementById('textWater').innerText = water.toFixed(2);
+
+            document.getElementById('dilutionPlaceholder').style.display = 'none';
+            document.getElementById('dilutionResult').style.display = 'block';
+        }
+
+        // Kalkulator 2: Saponifikasi Sabun
+        // SAP Value (Garam Per Gram Minyak)
+        const sapValues = {
+            coconut: { NaOH: 0.183, KOH: 0.257 },
+            palm: { NaOH: 0.141, KOH: 0.199 },
+            olive: { NaOH: 0.135, KOH: 0.190 }
+        };
+
+        function calculateSoap() {
+            const lyeType = document.getElementById('lyeType').value;
+            const oilType = document.getElementById('oilType').value;
+            const oilWeight = parseFloat(document.getElementById('oilWeight').value);
+            const superfat = parseFloat(document.getElementById('superfat').value) || 0;
+
+            if(!oilWeight || oilWeight <= 0) {
+                alert('Masukkan berat minyak yang valid.');
+                return;
+            }
+
+            const sapFactor = sapValues[oilType][lyeType];
+            const rawLye = oilWeight * sapFactor;
+            const finalLye = rawLye * (1 - (superfat / 100));
+            // Rasio Air standar 2:1 terhadap Lye (atau 33% lye concentration)
+            const waterWeight = finalLye * 2.3; 
+
+            document.getElementById('resLyeType').innerText = lyeType;
+            document.getElementById('resLyeAmt').innerText = finalLye.toFixed(2);
+            document.getElementById('resSoapWater').innerText = waterWeight.toFixed(2);
+
+            document.getElementById('soapPlaceholder').style.display = 'none';
+            document.getElementById('soapResult').style.display = 'block';
+        }
+
+        // Kalkulator 3: Rendemen Yield
+        function calculateYield() {
+            const actual = parseFloat(document.getElementById('actualYield').value);
+            const theoretical = parseFloat(document.getElementById('theoreticalYield').value);
+
+            if(!actual || !theoretical || theoretical <= 0) {
+                alert('Masukkan angka hasil produksi yang valid.');
+                return;
+            }
+
+            const yieldPct = (actual / theoretical) * 100;
+            const resElem = document.getElementById('resYield');
+            const statusElem = document.getElementById('yieldStatus');
+
+            resElem.innerText = yieldPct.toFixed(2);
+
+            if(yieldPct > 100) {
+                statusElem.innerText = "⚠️ Hasil > 100%: Kemungkinan produk masih mengandung kelembapan/impuritas.";
+                statusElem.style.color = "var(--warning)";
+            } else if(yieldPct >= 85) {
+                statusElem.innerText = "✅ Efisiensi Produksi Sangat Baik!";
+                statusElem.style.color = "var(--success)";
+            } else {
+                statusElem.innerText = "ℹ️ Rendemen cukup rendah. Periksa kehilangan bahan selama proses transfer/reaksi.";
+                statusElem.style.color = "var(--secondary)";
+            }
+
+            document.getElementById('yieldPlaceholder').style.display = 'none';
+            document.getElementById('yieldResult').style.display = 'block';
+        }
+
+        // Direktori Bahan Kimia Render & Filter
+        function renderDirectory(data) {
+            const container = document.getElementById('directoryContainer');
+            container.innerHTML = '';
+
+            if(data.length === 0) {
+                container.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: var(--gray-600);">Bahan kimia tidak ditemukan.</p>';
+                return;
+            }
+
+            data.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'chem-card';
+                card.innerHTML = `
+                    <div>
+                        <span class="chem-badge ${item.badgeClass}">${item.categoryLabel}</span>
+                        <div class="chem-title">${item.name}</div>
+                        <div class="chem-formula">Rumus: ${item.formula}</div>
+                        <div class="chem-desc">${item.function}</div>
+                    </div>
+                    <div>
+                        <div class="chem-info-row">
+                            <strong>Batas Aman / Dosis:</strong><br>${item.safeLimit}
+                        </div>
+                        <div class="chem-info-row" style="margin-top: 0.5rem;">
+                            <strong>Status/Tingkat Risiko:</strong><br>
+                            <span class="safety-indicator ${item.safetyColor}"></span>${item.safetyLevel}
+                        </div>
+                        <div class="chem-info-row" style="margin-top: 0.5rem; font-size:0.8rem; color: var(--gray-600);">
+                            <strong>Efek Kesehatan:</strong> ${item.healthEffect}
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function filterChemicals() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const category = document.getElementById('categoryFilter').value;
+
+            const filtered = chemicalDatabase.filter(item => {
+                const matchQuery = item.name.toLowerCase().includes(query) || 
+                                   item.function.toLowerCase().includes(query) ||
+                                   item.formula.toLowerCase().includes(query);
+                const matchCategory = (category === 'all') || (item.category === category);
+
+                return matchQuery && matchCategory;
+            });
+
+            renderDirectory(filtered);
+        }
+
+        // Inisialisasi Tampilan Awal
+        document.addEventListener('DOMContentLoaded', () => {
+            renderDirectory(chemicalDatabase);
+        });
+    </script>
+</body>
+</html>
